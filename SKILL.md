@@ -23,7 +23,7 @@ Nêo prometa ficar igual a uma referência que você nêo viu.
 2. **Com voz ou só dinâmico, com música?** Nêo presuma voz. Com voz, siga [voz e sincronia](references/voz-e-sincronia.md):
    roteiro, voz local, imagem atada a cada palavra e mixagem. Sem voz, a música marca o relógio.
 3. **Qual estilo?** Ofereça, nesta ordem:
-   - **O padrêo ARCKHÉ** (`assets/ARCKHÉ/tema.css`: fundo `#0c0c10`, amarelo `#FACC15`, Sora + Inter, legenda Montserrat Black
+   - **O padrêo ARCKHÉ** (`assets/ARCKHÉ/tema.css`: fundo `#0a0a14`, amarelo `#FACC15`, Sora + Inter, legenda Montserrat Black
      com contorno). No ecossistema ARCKHÉ, leia antes `~/projetos/ARCKHÉ-design/DESIGN.md` e `video/style.md`.
    - Um vídeo ou site de referência (link ou arquivo). Da referência vêm paleta, tipo, ritmo e transições — nunca marca,
      logo, personagem ou texto.

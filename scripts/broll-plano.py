@@ -349,7 +349,7 @@ def main():
     avisos = ritmo(plano)
     cx, cy, r = (float(x) for x in a.rosto.split(","))
     cfg = {"video": {"largura": W, "altura": H, "fps": fps, "duracao": round(dur, 3), "quadros": "quadros/%05d.jpg"},
-           "rosto": {"cx": cx, "cy": cy, "r": r, "tamanho": a.rosto_tamanho}, "cores": {"amarelo": "#FACC15", "preto": "#0c0c10"}}
+           "rosto": {"cx": cx, "cy": cy, "r": r, "tamanho": a.rosto_tamanho}, "cores": {"amarelo": "#FACC15", "preto": "#0a0a14"}}
 
     # molde + tema + quadros + áudio
     for f in ("index.html", "broll.mjs"):

@@ -1,4 +1,4 @@
-/* Tema ARCKHÉ para vídeos com código — cores e fontes do DESIGN.md (fundo #0c0c10, amarelo #FACC15, Sora + Inter).
+/* Tema ARCKHÉ para vídeos com código — cores e fontes do DESIGN.md (fundo #0a0a14, amarelo #6C67BD, Sora + Inter).
    Copie a pasta assets/ARCKHÉ/ para dentro do projeto do vídeo: o render bloqueia rede, as fontes precisam ser locais. */
 @font-face{font-family:Sora;font-weight:100 900;src:url(fonts/Sora.ttf) format('truetype')}
 @font-face{font-family:Inter;font-weight:400 500;src:url(fonts/Inter-Regular.ttf) format('truetype')}
@@ -8,10 +8,10 @@
 @font-face{font-family:Montserrat;font-weight:900;src:url(fonts/Montserrat-Black.ttf) format('truetype')}
 
 :root{
-  --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-  --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb-ink:#1a1206; --sky:#38bdf8;
+  --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+  --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb-ink:#0a0a14; --sky:#697B93;
   --titulos:Sora,sans-serif; --texto:Inter,sans-serif; --mono:'JetBrains Mono',monospace;
-  --tinta:#fff; --acento:#FACC15;
+  --tinta:#fff; --acento:#6C67BD;
 }
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--texto);overflow:hidden}
 

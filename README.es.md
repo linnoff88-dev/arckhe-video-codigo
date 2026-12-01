@@ -1,6 +1,6 @@
 # 🎬 video-codigo — vídeos hechos con código
 
-[![Vídeo con código](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Vídeo con código](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-codigo/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,7 +14,7 @@ para la voz, ARCKHÉvox con GPU NVIDIA (sin ella, el vídeo se genera solo con m
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso + ejemplos): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso + ejemplos): **https://linnoff88-dev.github.io/arckhe-video-codigo/guia/es/**
 
 ## Qué hace
 
@@ -94,7 +94,7 @@ Regla ARCKHÉ para avatares: como máximo media pantalla — para el avatar de N
 ## Instalación
 
 ```bash
-git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo
+git clone https://github.com/linnoff88-dev/arckhe-video-codigo ~/projetos/video-codigo
 bash ~/projetos/arckhe-video-codigo/instalar.sh     # conecta la skill con Claude Code/Codex e instala Playwright (sin sudo)
 ```
 

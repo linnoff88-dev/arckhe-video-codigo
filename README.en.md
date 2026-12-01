@@ -1,6 +1,6 @@
 # 🎬 video-codigo — videos made with code
 
-[![Video made with code](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Video made with code](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-codigo/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ video-codigo is a skill for Claude Code (and Codex) that makes videos without a 
 
 ## 📖 User guide
 
-Complete guide (landing page + walkthrough + examples): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + walkthrough + examples): **https://linnoff88-dev.github.io/arckhe-video-codigo/guia/en/**
 
 ## What it does
 
@@ -90,7 +90,7 @@ ARCKHÉ avatar rule: at most half screen — for Nei’s avatar, use `--rosto-ta
 ## Installation
 
 ```bash
-git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo
+git clone https://github.com/linnoff88-dev/arckhe-video-codigo ~/projetos/video-codigo
 bash ~/projetos/arckhe-video-codigo/instalar.sh     # connects the skill to Claude Code/Codex and installs Playwright (without sudo)
 ```
 

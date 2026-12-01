@@ -37,7 +37,7 @@
 import {clamp, mix, track, morphBox, camera, spring} from './motion.mjs';
 window.videoSpec = {width: 1920, height: 1080, fps: 30, duration: 21};
 const cv = document.getElementById('palco'), g = cv.getContext('2d');
-const AMB = '#FACC15', BG = '#0c0c10', CARD = '#16161e', LINE = '#272730', MUT = '#9a9aa6', INK = '#1a1206';
+const AMB = '#6C67BD', BG = '#0a0a14', CARD = '#1a1a2e', LINE = '#26263a', MUT = '#9a97a8', INK = '#0a0a14';
 const mola = {frequency: 2.2, damping: .82}, firme = {frequency: 2.6, damping: 1};
 const ease = (t, a, d = .5) => { const x = clamp((t - a) / d); return 1 - Math.pow(1 - x, 3); };
 const win = (t, a, b, i = .35, o = .3) => Math.min(ease(t, a, i), 1 - ease(t, b, o));
@@ -67,7 +67,7 @@ function conteudo(t, b, i, a) {
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2, s = SEG[i].a;
   if (i === 0) { // curso: módulos que se completam
     ['Módulo 1 · O que a IA faz', 'Módulo 2 · Seu primeiro agente', 'Módulo 3 · Projeto real'].forEach((m, k) => {
-      const y = b.y + 70 + k * 105; font(30, 600, 'Inter'); g.fillStyle = '#e9e9ee'; g.textAlign = 'left'; g.fillText(m, b.x + 50, y);
+      const y = b.y + 70 + k * 105; font(30, 600, 'Inter'); g.fillStyle = '#e8e6e0'; g.textAlign = 'left'; g.fillText(m, b.x + 50, y);
       g.fillStyle = LINE; rr(b.x + 50, y + 24, b.w - 100, 14, 7); g.fill();
       g.fillStyle = AMB; rr(b.x + 50, y + 24, (b.w - 100) * track(t, [[0, 0], [s + .35 + k * .45, 1]], firme), 14, 7); g.fill();
     });
@@ -86,7 +86,7 @@ function conteudo(t, b, i, a) {
     font(28, 400, 'JetBrains Mono'); g.textAlign = 'left';
     const L = [['$ ', 'git clone linnoff88-dev/seu-kit'], ['$ ', 'cd seu-kit && ./instalar.sh'], ['✓ ', 'pronto em 2 minutos']];
     L.forEach(([p, l], k) => { const st = s + .3 + k * .6, n = Math.floor(clamp((t - st) * 40, 0, l.length));
-      if (t < st) return; g.fillStyle = k === 2 ? AMB : MUT; g.fillText(p, b.x + 44, b.y + 90 + k * 64); g.fillStyle = k === 2 ? AMB : '#e9e9ee'; g.fillText(l.slice(0, n), b.x + 84, b.y + 90 + k * 64); });
+      if (t < st) return; g.fillStyle = k === 2 ? AMB : MUT; g.fillText(p, b.x + 44, b.y + 90 + k * 64); g.fillStyle = k === 2 ? AMB : '#e8e6e0'; g.fillText(l.slice(0, n), b.x + 84, b.y + 90 + k * 64); });
   } else if (i === 4) { // comunidade: conversa
     const M = [['Funcionou aqui!', 0], ['Qual comando você usou?', 1], ['Te mando o passo a passo', 0]];
     M.forEach(([m, lado], k) => { const p = spring(t - s - .25 - k * .5, mola); if (p <= 0) return;

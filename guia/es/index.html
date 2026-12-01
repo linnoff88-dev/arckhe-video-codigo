@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>video-codigo — vídeos hechos con código</title>
 <meta name="description" content="Skill para Claude Code y Codex que crea vídeos sin cámara: cada fotograma en código, voz local sincronizada con cada palabra, 16:9 y 9:16.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -119,7 +120,7 @@
     <a class="sec" href="#roadmap">Próximos pasos</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/video-codigo" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-video-codigo" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -132,10 +133,10 @@
       <p class="lead">Respondes tres preguntas y el agente escribe cada fotograma en HTML, renderiza el MP4 en 16:9 y 9:16 y, si quieres narración, sincroniza cada imagen con la palabra que tu voz está diciendo.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/video-codigo" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-video-codigo" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner: vídeo creado con código, tu producto en vídeo sin cámara ni editor"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner: vídeo creado con código, tu producto en vídeo sin cámara ni editor"></figure>
   </div>
 </header>
 
@@ -148,7 +149,7 @@
   <span class="chip">Qué es</span>
   <h2>Un director de vídeo dentro de tu agente</h2>
   <p class="sub">La skill pregunta lo importante, propone la dirección, prueba un fragmento y solo después renderiza el vídeo entero.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Los seis tipos de vídeo: lanzamiento, anuncio con ganchos, explicativo, serie de productos, voz local, 16:9 y 9:16" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Los seis tipos de vídeo: lanzamiento, anuncio con ganchos, explicativo, serie de productos, voz local, 16:9 y 9:16" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🎬 Varios tipos de vídeo</h3><p>La skill sabe dirigir lanzamientos, anuncios con varios ganchos, vídeos explicativos de productos, series con el mismo aspecto, ventas narradas y clases largas. Ya incluye dos ejemplos listos para copiar: uno explicativo narrado y otro de lanzamiento solo con música.</p></div>
     <div class="card"><h3>🎙️ Voz sincronizada con cada palabra</h3><p><code>scripts/voz.py</code> genera la narración con tu voz clonada y mide el tiempo de cada palabra. En el HTML, <code>pal('frase', 'palabra')</code> indica cuándo aparece cada elemento.</p></div>
@@ -212,7 +213,7 @@ cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-
   <div class="step"><div class="b">1</div><div>
     <h3>Instala la skill</h3>
     <p>Clona el repositorio, conecta la skill a Claude Code y Codex e instala el navegador del render.</p>
-<pre><span class="k">git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo</span>
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-video-codigo ~/projetos/video-codigo</span>
 <span class="k">bash ~/projetos/arckhe-video-codigo/instalar.sh</span>  <span class="c"># ✓ skill en ~/.claude/skills/video-codigo</span></pre>
     <p>Prueba la instalación renderizando el ejemplo listo (no necesita voz ni GPU; tarda alrededor de 1 minuto):</p>
 <pre><span class="k">cd ~/projetos/arckhe-video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite</span></pre>
@@ -326,7 +327,7 @@ pop($('.onda', c1), t, ini('voz'));                 <span class="c">// aparece a
   <div class="wrap">
     <div class="pill">HTML · Canvas · SVG</div><div class="pill">Playwright + FFmpeg</div><div class="pill">Chatterbox + Whisper</div>
     <p style="margin-top:18px">video-codigo · vídeos hechos con código ·
-      <a href="https://github.com/linnoff88-dev/video-codigo">linnoff88-dev/video-codigo</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-video-codigo">linnoff88-dev/video-codigo</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
