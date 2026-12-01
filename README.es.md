@@ -95,7 +95,7 @@ Regla ARCKHÉ para avatares: como máximo media pantalla — para el avatar de N
 
 ```bash
 git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo
-bash ~/projetos/video-codigo/instalar.sh     # conecta la skill con Claude Code/Codex e instala Playwright (sin sudo)
+bash ~/projetos/arckhe-video-codigo/instalar.sh     # conecta la skill con Claude Code/Codex e instala Playwright (sin sudo)
 ```
 
 Requisitos previos: Node 18+, Python 3 con `numpy`, `scipy` y Pillow, FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) `instalar.sh` instala Playwright y Chromium (sin sudo); comprueba el resto y muestra el comando correspondiente. **Voz (opcional):** ARCKHÉvox en `~/projetos/ARCKHÉvox`, con el entorno Chatterbox (`~/miniconda3/envs/chatterbox`) y Whisper de su
@@ -112,7 +112,7 @@ cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-
 ```
 
 Prueba rápida de la instalación (sin voz, ~1 min):
-`cd ~/projetos/video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
+`cd ~/projetos/arckhe-video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
 
 ## Ejemplos (hechos con el propio kit)
 

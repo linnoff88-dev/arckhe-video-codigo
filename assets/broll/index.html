@@ -22,6 +22,34 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:var(--bg,
 .val{position:absolute;font-family:var(--titulos,'Sora');font-weight:800;color:#fff}
 .passo{position:absolute;display:flex;align-items:center;font-family:var(--texto,'Inter');font-weight:700;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-sizing:border-box}
 .passo b{flex:none;display:flex;align-items:center;justify-content:center;background:#FACC15;color:#0c0c10;border-radius:12px;font-family:var(--titulos,'Sora');font-weight:800}
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
 </style>
 <div id="fundo"></div>
 <div id="vis"></div>

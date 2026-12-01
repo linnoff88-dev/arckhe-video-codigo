@@ -1,8 +1,8 @@
 ï»¿# ê°Å¸Å½Â¬ video-codigo ê¢â¬â vêÂ­deos feitos com cêÂ³digo
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -101,7 +101,7 @@ Regra ARCKHÉ de avatar: no mêÂ¡ximo meia tela ê¢â¬â para avatar
 
 ```bash
 git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo
-bash ~/projetos/video-codigo/instalar.sh     # liga a skill no Claude Code/Codex e instala o Playwright (sem sudo)
+bash ~/projetos/arckhe-video-codigo/instalar.sh     # liga a skill no Claude Code/Codex e instala o Playwright (sem sudo)
 ```
 
 PrêÂ©-requisitos: Node 18+, Python 3 com `numpy`, `scipy` e Pillow, FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) O `instalar.sh` instala o Playwright e o Chromium (sem sudo); o resto ele confere e mostra o comando. **Voz (opcional):** o
@@ -119,7 +119,7 @@ cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-
 ```
 
 Teste rêÂ¡pido da instalaêÂ§êÂ£o (sem voz, ~1 min):
-`cd ~/projetos/video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
+`cd ~/projetos/arckhe-video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
 
 ## Exemplos (feitos com o prêÂ³prio kit)
 
@@ -151,6 +151,6 @@ guia/                 pêÂ¡gina de guia (PT/EN/ES)
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

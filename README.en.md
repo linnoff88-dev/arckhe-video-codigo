@@ -91,7 +91,7 @@ ARCKHÉ avatar rule: at most half screen — for Nei’s avatar, use `--rosto-ta
 
 ```bash
 git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo
-bash ~/projetos/video-codigo/instalar.sh     # connects the skill to Claude Code/Codex and installs Playwright (without sudo)
+bash ~/projetos/arckhe-video-codigo/instalar.sh     # connects the skill to Claude Code/Codex and installs Playwright (without sudo)
 ```
 
 Prerequisites: Node 18+, Python 3 with `numpy`, `scipy`, and Pillow, and FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) `instalar.sh` installs Playwright and Chromium (without sudo); it checks for the rest and shows the command to install it. **Voice (optional):** [ARCKHÉvox](https://github.com/linnoff88-dev/ARCKHÉvox) in `~/projetos/ARCKHÉvox`, with the Chatterbox environment (`~/miniconda3/envs/chatterbox`) and its Whisper `venv`; the reference voice is a 10–20-second `.wav` file (`"voz": "/caminho/minha-voz.wav"` in the script). Without voice, the skill works with music only.
@@ -106,7 +106,7 @@ cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-
 ```
 
 Quick installation test (no voice, ~1 min):
-`cd ~/projetos/video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
+`cd ~/projetos/arckhe-video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite`
 
 ## Examples (made with the kit itself)
 

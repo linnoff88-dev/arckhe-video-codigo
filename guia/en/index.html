@@ -188,7 +188,7 @@ sudo apt install python3-numpy python3-scipy python3-pil
 <span class="c"># other systems</span>
 python3 -m pip install --user numpy scipy pillow</pre></div>
     <div class="card"><h3>Playwright + Chromium</h3><p>A headless browser controlled by a script that takes a snapshot of every video frame. It goes in <code>~/.cache</code>.</p><pre><span class="c"># instalar.sh (step 1) runs this already</span>
-bash ~/projetos/video-codigo/scripts/preparar-entorno.sh</pre></div>
+bash ~/projetos/arckhe-video-codigo/scripts/preparar-entorno.sh</pre></div>
     <div class="card"><h3>Voice (optional, requires an NVIDIA GPU)</h3><p>Voice uses <a href="https://github.com/linnoff88-dev/ARCKHÉvox" target="_blank" rel="noopener">ARCKHÉvox</a> installed in <code>~/projetos/ARCKHÉvox</code>: <b>Chatterbox</b> (a model that speaks using a voice copied from a recording, or “cloned voice”) and <b>Whisper</b> (a model that listens to audio and timestamps each word). You also need <b><a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener">Miniconda</a></b> (a Python environment manager; the official installer goes in <code>~/miniconda3</code>) and a clean 10–20 s recording of your voice in <code>.wav</code> format. The models download a few GB the first time. If conda or ARCKHÉvox is installed elsewhere, point to them with <code>CHATTERBOX_PYTHON=/caminho/python3</code> and <code>ARCKHÉVOX_DIR=/caminho/ARCKHÉvox</code>. Without a GPU or ARCKHÉvox, make music-only videos.</p><pre><span class="c"># all three must exist</span>
 ls ~/miniconda3/envs/chatterbox/bin/python3 \
    ~/projetos/ARCKHÉvox/chatterbox_tts_worker.py \
@@ -213,9 +213,9 @@ cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-
     <h3>Install the skill</h3>
     <p>Clone the repository, connect the skill to Claude Code and Codex, and install the rendering browser.</p>
 <pre><span class="k">git clone https://github.com/linnoff88-dev/video-codigo ~/projetos/video-codigo</span>
-<span class="k">bash ~/projetos/video-codigo/instalar.sh</span>  <span class="c"># ✓ skill in ~/.claude/skills/video-codigo</span></pre>
+<span class="k">bash ~/projetos/arckhe-video-codigo/instalar.sh</span>  <span class="c"># ✓ skill in ~/.claude/skills/video-codigo</span></pre>
     <p>Test the installation by rendering the ready-made example (no voice or GPU needed; takes about 1 minute):</p>
-<pre><span class="k">cd ~/projetos/video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite</span></pre>
+<pre><span class="k">cd ~/projetos/arckhe-video-codigo/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
@@ -303,7 +303,7 @@ pop($('.onda', c1), t, ini('voz'));                 <span class="c">// appears a
 <section id="exemplos"><div class="wrap">
   <span class="chip">Examples</span>
   <h2>Three videos made with the kit itself</h2>
-  <p class="sub">The code, script, and audio for each are in <a href="https://github.com/linnoff88-dev/video-codigo/tree/main/exemplos" target="_blank" rel="noopener"><code>exemplos/</code></a>. Not a single frame was filmed. The quickest first win, with no voice or GPU: render the launch example.</p>
+  <p class="sub">The code, script, and audio for each are in <a href="https://github.com/linnoff88-dev/arckhe-video-codigo/tree/main/exemplos" target="_blank" rel="noopener"><code>exemplos/</code></a>. Not a single frame was filmed. The quickest first win, with no voice or GPU: render the launch example.</p>
 <pre><span class="k">cd $K/exemplos/lancamento && node ../../scripts/render-video.mjs --project . --output teste.mp4 --audio audio/lancamento/mezcla.wav --overwrite</span></pre>
   <div class="ex">
     <figure style="grid-column:1/-1"><video controls preload="none" playsinline poster="../assets/atende-16x9.jpg" src="../../renders/atende-16x9.mp4" style="width:100%;display:block"></video><figcaption><b>atende-leads product film</b> (63 s) — recreates the real screens: leads waiting on WhatsApp, the agent that qualifies them, the Telegram ticket that moves from Ana to Bruno after 2 min, the team panel, the reply suggestion and the sale. Clicking cursor, Nei’s voice tied to every word. Sample case (in Portuguese). <a href="../../renders/atende-9x16.mp4">9:16 version</a> · <a href="https://www.youtube.com/watch?v=tWv1mEIK62c" target="_blank" rel="noopener">YouTube</a></figcaption></figure>
