@@ -137,4 +137,4 @@ guia/                 página de guía (PT/EN/ES)
 ```
 
 ---
-[ARCKHÉ AI](https://ARCKHÉ AI)
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/)
