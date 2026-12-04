@@ -99,14 +99,14 @@ bash ~/projetos/arckhe-video-codigo/instalar.sh     # liga a skill no Claude Cod
 ```
 
 Pré-requisitos: Node 18+, Python 3 com `numpy`, `scipy` e Pillow, FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) O `instalar.sh` instala o Playwright e o Chromium (sem sudo); o resto ele confere e mostra o comando. **Voz (opcional):** o
-[arckhevox](https://github.com/linnoff88-dev/arckhevox) em `~/projetos/arckhevox` com o ambiente Chatterbox (`~/miniconda3/envs/chatterbox`) e o Whisper do
+[arckhevox](https://github.com/linnoff88-dev/arckhe-video-codigo) em `~/projetos/arckhevox` com o ambiente Chatterbox (`~/miniconda3/envs/chatterbox`) e o Whisper do
 `venv` dele; a voz de referência é um `.wav` de 10–20 s (`"voz": "/caminho/minha-voz.wav"` no roteiro). Sem voz, a
 skill funciona só com música.
 
 ```bash
 # voz local (testado: Python 3.11, chatterbox-tts 0.1.6, GPU NVIDIA, Miniconda; os modelos baixam alguns GB no 1º uso)
 # conda ou arckhevox em outro lugar: CHATTERBOX_PYTHON=/caminho/python3  ARCKHÉ AIVOX_DIR=/caminho/arckhevox
-git clone https://github.com/linnoff88-dev/arckhevox ~/projetos/arckhevox
+git clone https://github.com/linnoff88-dev/arckhe-video-codigo ~/projetos/arckhevox
 conda create -n chatterbox python=3.11 -y
 ~/miniconda3/envs/chatterbox/bin/pip install chatterbox-tts==0.1.6
 cd ~/projetos/arckhevox && python3 -m venv venv && venv/bin/pip install faster-whisper soundfile numpy

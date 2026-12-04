@@ -149,7 +149,7 @@
   <span class="chip">O que é</span>
   <h2>Um diretor de vídeo dentro do seu agente</h2>
   <p class="sub">A skill pergunta o que importa, propõe a direçêo, testa um trecho e só depois renderiza o vídeo inteiro.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Os seis tipos de vídeo: lançamento, anúncio com ganchos, explicativo, série de produtos, voz local, 16:9 e 9:16" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/" alt="Os seis tipos de vídeo: lançamento, anúncio com ganchos, explicativo, série de produtos, voz local, 16:9 e 9:16" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🎬 Vários tipos de vídeo</h3><p>A skill sabe dirigir lançamento, anúncio com vários ganchos, explicativo de produto, série com o mesmo visual, venda narrada e aula longa. Já vêm dois prontos para copiar: um explicativo narrado e um lançamento só com música.</p></div>
     <div class="card"><h3>🎙️ Voz presa à palavra</h3><p><code>scripts/voz.py</code> gera a narraçêo com a sua voz clonada e mede o tempo de cada palavra. No HTML, <code>pal('frase', 'palavra')</code> diz quando cada coisa entra.</p></div>
@@ -190,12 +190,12 @@ sudo apt install python3-numpy python3-scipy python3-pil
 python3 -m pip install --user numpy scipy pillow</pre></div>
     <div class="card"><h3>Playwright + Chromium</h3><p>Um navegador sem janela, controlado por script, que tira a foto de cada quadro do vídeo. Vai para <code>~/.cache</code>.</p><pre><span class="c"># o instalar.sh (passo 1) já roda isto</span>
 bash ~/projetos/arckhe-video-codigo/scripts/preparar-entorno.sh</pre></div>
-    <div class="card"><h3>Voz (opcional, precisa de GPU NVIDIA)</h3><p>A voz usa o <a href="https://github.com/linnoff88-dev/ARCKHÉvox" target="_blank" rel="noopener">ARCKHÉvox</a> instalado em <code>~/projetos/ARCKHÉvox</code>: o <b>Chatterbox</b> (modelo que fala com uma voz copiada de uma gravaçêo, a "voz clonada") e o <b>Whisper</b> (modelo que ouve o áudio e marca o tempo de cada palavra). Precisa também do <b><a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener">Miniconda</a></b> (gerenciador de ambientes Python; o instalador oficial vai para <code>~/miniconda3</code>) e de uma gravaçêo limpa de 10–20 s da sua voz em <code>.wav</code>. No primeiro uso os modelos baixam alguns GB. Se o seu conda ou o ARCKHÉvox estiverem em outro lugar, aponte com <code>CHATTERBOX_PYTHON=/caminho/python3</code> e <code>ARCKHÉVOX_DIR=/caminho/ARCKHÉvox</code>. Sem GPU ou sem o ARCKHÉvox, faça vídeos só com música.</p><pre><span class="c"># os três precisam existir</span>
+    <div class="card"><h3>Voz (opcional, precisa de GPU NVIDIA)</h3><p>A voz usa o <a href="https://github.com/linnoff88-dev/arckhe-inemavox" target="_blank" rel="noopener">ARCKHÉvox</a> instalado em <code>~/projetos/ARCKHÉvox</code>: o <b>Chatterbox</b> (modelo que fala com uma voz copiada de uma gravaçêo, a "voz clonada") e o <b>Whisper</b> (modelo que ouve o áudio e marca o tempo de cada palavra). Precisa também do <b><a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener">Miniconda</a></b> (gerenciador de ambientes Python; o instalador oficial vai para <code>~/miniconda3</code>) e de uma gravaçêo limpa de 10–20 s da sua voz em <code>.wav</code>. No primeiro uso os modelos baixam alguns GB. Se o seu conda ou o ARCKHÉvox estiverem em outro lugar, aponte com <code>CHATTERBOX_PYTHON=/caminho/python3</code> e <code>ARCKHÉVOX_DIR=/caminho/ARCKHÉvox</code>. Sem GPU ou sem o ARCKHÉvox, faça vídeos só com música.</p><pre><span class="c"># os três precisam existir</span>
 ls ~/miniconda3/envs/chatterbox/bin/python3 \
    ~/projetos/ARCKHÉvox/chatterbox_tts_worker.py \
    ~/projetos/ARCKHÉvox/venv/bin/python
 <span class="c"># instalar (testado: Python 3.11, chatterbox-tts 0.1.6)</span>
-git clone https://github.com/linnoff88-dev/ARCKHÉvox ~/projetos/ARCKHÉvox
+git clone https://github.com/linnoff88-dev/arckhe-inemavox ~/projetos/ARCKHÉvox
 conda create -n chatterbox python=3.11 -y
 ~/miniconda3/envs/chatterbox/bin/pip install chatterbox-tts==0.1.6
 cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-whisper soundfile numpy</pre></div>

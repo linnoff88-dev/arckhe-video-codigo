@@ -136,7 +136,7 @@
         <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-video-codigo" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/../capa/capa.png" alt="Banner: vídeo creado con código, tu producto en vídeo sin cámara ni editor"></figure>
+    <figure><img src="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/" alt="Banner: vídeo creado con código, tu producto en vídeo sin cámara ni editor"></figure>
   </div>
 </header>
 
@@ -149,7 +149,7 @@
   <span class="chip">Qué es</span>
   <h2>Un director de vídeo dentro de tu agente</h2>
   <p class="sub">La skill pregunta lo importante, propone la dirección, prueba un fragmento y solo después renderiza el vídeo entero.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Los seis tipos de vídeo: lanzamiento, anuncio con ganchos, explicativo, serie de productos, voz local, 16:9 y 9:16" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-video-codigo/guia/" alt="Los seis tipos de vídeo: lanzamiento, anuncio con ganchos, explicativo, serie de productos, voz local, 16:9 y 9:16" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🎬 Varios tipos de vídeo</h3><p>La skill sabe dirigir lanzamientos, anuncios con varios ganchos, vídeos explicativos de productos, series con el mismo aspecto, ventas narradas y clases largas. Ya incluye dos ejemplos listos para copiar: uno explicativo narrado y otro de lanzamiento solo con música.</p></div>
     <div class="card"><h3>🎙️ Voz sincronizada con cada palabra</h3><p><code>scripts/voz.py</code> genera la narración con tu voz clonada y mide el tiempo de cada palabra. En el HTML, <code>pal('frase', 'palabra')</code> indica cuándo aparece cada elemento.</p></div>
@@ -190,12 +190,12 @@ sudo apt install python3-numpy python3-scipy python3-pil
 python3 -m pip install --user numpy scipy pillow</pre></div>
     <div class="card"><h3>Playwright + Chromium</h3><p>Un navegador sin ventana, controlado por un script, que toma una imagen de cada fotograma del vídeo. Se instala en <code>~/.cache</code>.</p><pre><span class="c"># instalar.sh (paso 1) ya ejecuta esto</span>
 bash ~/projetos/arckhe-video-codigo/scripts/preparar-entorno.sh</pre></div>
-    <div class="card"><h3>Voz (opcional, necesita GPU NVIDIA)</h3><p>La voz usa <a href="https://github.com/linnoff88-dev/ARCKHÉvox" target="_blank" rel="noopener">ARCKHÉvox</a> instalado en <code>~/projetos/ARCKHÉvox</code>: <b>Chatterbox</b> (modelo que habla con una voz copiada de una grabación, la «voz clonada») y <b>Whisper</b> (modelo que escucha el audio y marca el tiempo de cada palabra). También necesita <b><a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener">Miniconda</a></b> (gestor de entornos Python; el instalador oficial se instala en <code>~/miniconda3</code>) y una grabación limpia de tu voz de 10–20 s en <code>.wav</code>. La primera vez, los modelos descargan varios GB. Si conda o ARCKHÉvox están en otro lugar, indícalo con <code>CHATTERBOX_PYTHON=/caminho/python3</code> y <code>ARCKHÉVOX_DIR=/caminho/ARCKHÉvox</code>. Sin GPU o sin ARCKHÉvox, crea vídeos solo con música.</p><pre><span class="c"># los tres deben existir</span>
+    <div class="card"><h3>Voz (opcional, necesita GPU NVIDIA)</h3><p>La voz usa <a href="https://github.com/linnoff88-dev/arckhe-inemavox" target="_blank" rel="noopener">ARCKHÉvox</a> instalado en <code>~/projetos/ARCKHÉvox</code>: <b>Chatterbox</b> (modelo que habla con una voz copiada de una grabación, la «voz clonada») y <b>Whisper</b> (modelo que escucha el audio y marca el tiempo de cada palabra). También necesita <b><a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener">Miniconda</a></b> (gestor de entornos Python; el instalador oficial se instala en <code>~/miniconda3</code>) y una grabación limpia de tu voz de 10–20 s en <code>.wav</code>. La primera vez, los modelos descargan varios GB. Si conda o ARCKHÉvox están en otro lugar, indícalo con <code>CHATTERBOX_PYTHON=/caminho/python3</code> y <code>ARCKHÉVOX_DIR=/caminho/ARCKHÉvox</code>. Sin GPU o sin ARCKHÉvox, crea vídeos solo con música.</p><pre><span class="c"># los tres deben existir</span>
 ls ~/miniconda3/envs/chatterbox/bin/python3 \
    ~/projetos/ARCKHÉvox/chatterbox_tts_worker.py \
    ~/projetos/ARCKHÉvox/venv/bin/python
 <span class="c"># instalar (probado: Python 3.11, chatterbox-tts 0.1.6)</span>
-git clone https://github.com/linnoff88-dev/ARCKHÉvox ~/projetos/ARCKHÉvox
+git clone https://github.com/linnoff88-dev/arckhe-inemavox ~/projetos/ARCKHÉvox
 conda create -n chatterbox python=3.11 -y
 ~/miniconda3/envs/chatterbox/bin/pip install chatterbox-tts==0.1.6
 cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-whisper soundfile numpy</pre></div>

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt"><meta charset="utf-8"><title>b-roll — pessoa falando + traço + gráfico</title>
-<!-- Molde do b-roll automático (scripts/broll-plano.py gera plano.js e os quadros). Nêo edite as cenas aqui:
-     edite plano.json e rode `broll-plano.py --projeto P --replanejar`. Visual novo = funçêo em broll.mjs › VISUAIS. -->
-<link rel="stylesheet" href="ARCKHÉ/tema.css">
+<!-- Molde do b-roll automático (scripts/broll-plano.py gera https://linnoff88-dev.github.io/arckhe-video-codigo/assets/broll/ e os quadros). Nêo edite as cenas aqui:
+     edite https://linnoff88-dev.github.io/arckhe-video-codigo/assets/broll/on e rode `broll-plano.py --projeto P --replanejar`. Visual novo = funçêo em broll.mjs › VISUAIS. -->
+<link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-video-codigo/assets/broll/">
 <style>
 html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:var(--bg,#0a0a14)}
 #fundo{position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1.2px,transparent 0) 0 0/38px 38px,var(--bg,#0a0a14)}
@@ -55,7 +55,7 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:var(--bg,
 <div id="vis"></div>
 <div id="pessoa"><img id="q" alt=""></div>
 <div id="anel"></div>
-<script src="plano.js"></script>
+<script src="https://linnoff88-dev.github.io/arckhe-video-codigo/assets/broll/"></script>
 <script type="module">
 import {iniciar} from './broll.mjs';
 iniciar(window.PLANO);

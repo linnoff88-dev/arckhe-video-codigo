@@ -1,6 +1,6 @@
 # 🎬 video-codigo — vídeos hechos con código
 
-[![Vídeo con código](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-codigo/guia/es/)
+[![Vídeo con código](https://linnoff88-dev.github.io/arckhe-video-codigo/guia/)](https://linnoff88-dev.github.io/arckhe-video-codigo/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
