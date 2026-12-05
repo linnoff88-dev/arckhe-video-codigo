@@ -94,12 +94,12 @@ git clone https://github.com/linnoff88-dev/arckhe-video-codigo ~/projetos/video-
 bash ~/projetos/arckhe-video-codigo/instalar.sh     # connects the skill to Claude Code/Codex and installs Playwright (without sudo)
 ```
 
-Prerequisites: Node 18+, Python 3 with `numpy`, `scipy`, and Pillow, and FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) `instalar.sh` installs Playwright and Chromium (without sudo); it checks for the rest and shows the command to install it. **Voice (optional):** [ARCKHÉvox](https://github.com/linnoff88-dev/arckhe-inemavox) in `~/projetos/ARCKHÉvox`, with the Chatterbox environment (`~/miniconda3/envs/chatterbox`) and its Whisper `venv`; the reference voice is a 10–20-second `.wav` file (`"voz": "/caminho/minha-voz.wav"` in the script). Without voice, the skill works with music only.
+Prerequisites: Node 18+, Python 3 with `numpy`, `scipy`, and Pillow, and FFmpeg. (Ubuntu/Debian: `sudo apt install python3-numpy python3-scipy python3-pil`.) `instalar.sh` installs Playwright and Chromium (without sudo); it checks for the rest and shows the command to install it. **Voice (optional):** [ARCKHÉvox](https://github.com/linnoff88-dev/arckhe-arckhevox) in `~/projetos/ARCKHÉvox`, with the Chatterbox environment (`~/miniconda3/envs/chatterbox`) and its Whisper `venv`; the reference voice is a 10–20-second `.wav` file (`"voz": "/caminho/minha-voz.wav"` in the script). Without voice, the skill works with music only.
 
 ```bash
 # local voice (tested: Python 3.11, chatterbox-tts 0.1.6, NVIDIA GPU, Miniconda; models download several GB on first use)
 # conda or ARCKHÉvox elsewhere: CHATTERBOX_PYTHON=/caminho/python3  ARCKHÉVOX_DIR=/caminho/ARCKHÉvox
-git clone https://github.com/linnoff88-dev/arckhe-inemavox ~/projetos/ARCKHÉvox
+git clone https://github.com/linnoff88-dev/arckhe-arckhevox ~/projetos/ARCKHÉvox
 conda create -n chatterbox python=3.11 -y
 ~/miniconda3/envs/chatterbox/bin/pip install chatterbox-tts==0.1.6
 cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-whisper soundfile numpy
