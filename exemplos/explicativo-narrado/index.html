@@ -1,129 +1,35 @@
-<!doctype html>
-<html lang="pt"><meta charset="utf-8"><title>Vídeo sem câmera — explicativo narrado</title>
-<link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-video-codigo/exemplos/explicativo-narrado/">
-<style>
-body{width:100vw;height:100vh}
-.cena{position:absolute;inset:0;display:none}
-.y{color:var(--amb)}
-h1,h2{font-family:var(--titulos);font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.02}
-.rot{font-family:var(--titulos);font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px}
-svg.ic{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-/* ── 1 abertura ── */
-#c1 h1{position:absolute;left:140px;top:130px;width:1000px;font-size:118px}
-#c1 .cam{position:absolute;left:1180px;top:130px;width:230px;height:230px;color:#fff}
-#c1 .cam .risco{stroke:var(--amb);stroke-width:7}
-#c1 .code{position:absolute;left:140px;top:470px;width:960px;padding:32px 40px;font-family:var(--mono);font-size:34px;line-height:1.6}
-#c1 .code .bar{display:flex;gap:10px;margin-bottom:16px}#c1 .code .bar i{width:14px;height:14px;border-radius:50%;background:var(--line)}
-#c1 .code .k{color:var(--amb)}#c1 .code .c{color:var(--mut)}
-#c1 .onda{position:absolute;left:1160px;top:470px;width:640px;height:300px;padding:26px 30px;box-sizing:border-box}
-#c1 .onda .bars{display:flex;align-items:center;gap:7px;height:170px;margin-top:14px}
-#c1 .onda .bars b{flex:1;background:var(--amb);border-radius:4px}
-#c1 .onda .tx{font-size:28px;font-weight:600;margin-top:12px}
-
-/* ── 2 três perguntas ── */
-#c2 .pedido{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:120px;padding:24px 34px;font-size:38px;font-weight:600;border-radius:22px 22px 6px 22px;background:var(--amb);color:var(--amb-ink);white-space:nowrap}
-#c2 .qs{position:absolute;left:140px;right:140px;top:300px;display:flex;gap:36px}
-#c2 .q{flex:1;padding:38px 38px 34px;min-height:400px;box-sizing:border-box}
-#c2 .n{width:64px;height:64px;border-radius:12px;background:var(--amb);color:var(--amb-ink);font:800 36px var(--titulos);display:flex;align-items:center;justify-content:center}
-#c2 .q h2{font-size:50px;margin:26px 0 24px}
-#c2 .chip{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid var(--amb);color:var(--amb);font-weight:700;font-size:26px}
-
-/* ── 3 motor ── */
-#c3 .pipe{position:absolute;left:120px;right:120px;top:120px;display:flex;align-items:center;justify-content:space-between}
-#c3 .no{width:330px;padding:26px 20px;text-align:center;font-family:var(--mono);font-size:30px;font-weight:700;color:var(--mut);box-sizing:border-box;transition:none}
-#c3 .no.on{border-color:var(--amb);color:#fff}
-#c3 .no small{display:block;font-family:var(--texto);font-weight:500;font-size:22px;color:var(--mut);margin-top:8px}
-#c3 .seta{flex:1;height:3px;background:var(--line);margin:0 14px;position:relative}
-#c3 .seta i{position:absolute;left:0;top:0;bottom:0;background:var(--amb)}
-#c3 .linha{position:absolute;left:120px;right:120px;top:470px;height:300px}
-#c3 .trilho{position:absolute;left:0;right:0;top:200px;height:4px;background:var(--line)}
-#c3 .tick{position:absolute;top:186px;width:3px;height:32px;background:var(--mut)}
-#c3 .tick.on{background:var(--amb)}
-#c3 .pal{position:absolute;top:232px;font-family:var(--mono);font-size:22px;color:var(--mut);transform:translateX(-2px);white-space:nowrap}
-#c3 .agulha{position:absolute;top:150px;width:4px;height:110px;background:var(--amb);box-shadow:0 0 18px var(--amb)}
-#c3 .surge{position:absolute;top:30px;padding:14px 26px;font:800 40px var(--titulos);background:var(--amb);color:var(--amb-ink);border-radius:10px;white-space:nowrap}
-#c3 .quadro{position:absolute;left:50%;top:50%;border:4px solid var(--amb);border-radius:16px;display:flex;align-items:center;justify-content:center;font:800 64px var(--titulos);color:#fff;box-sizing:border-box}
-
-/* ── 4 fecho ── */
-#c4 .sem{position:absolute;left:140px;top:170px;display:flex;flex-direction:column;gap:30px}
-#c4 .it{display:flex;align-items:center;gap:26px;font:800 76px var(--titulos)}
-#c4 .it svg{width:64px;height:64px;color:var(--amb)}
-#c4 .marca{position:absolute;right:140px;top:300px;text-align:right}
-#c4 .marca h1{font-size:120px}
-#c4 .marca .ponto{color:var(--amb)}
-#c4 .marca p{font-size:36px;color:var(--mut);margin:22px 0 0;font-weight:500}
-#c4 .marca p b{color:#fff;font-family:var(--mono)}
-
-/* ── 9:16: o mesmo projeto, outra composiçêo ── */
-@media (orientation:portrait){
-  #c1 h1{left:80px;top:170px;width:920px;font-size:124px}
-  #c1 .cam{left:770px;top:520px;width:220px;height:220px}
-  #c1 .code{left:80px;top:840px;width:920px;font-size:33px}
-  #c1 .onda{left:80px;top:500px;width:640px;height:290px}
-  #c2 .pedido{top:170px;font-size:44px}
-  #c2 .qs{left:70px;right:70px;top:340px;flex-direction:column;gap:26px}
-  #c2 .q{min-height:0;padding:40px 34px;display:grid;grid-template-columns:64px 1fr;column-gap:26px;align-items:center}
-  #c2 .q h2{font-size:54px;margin:0}
-  #c2 .q .chip{grid-column:2;justify-self:start;margin-top:16px}
-  #c3 .pipe{left:80px;right:80px;top:150px;flex-direction:column;align-items:stretch;gap:0}
-  #c3 .no{width:100%;font-size:38px;padding:30px 20px}
-  #c3 .no small{font-size:28px}
-  #c3 .seta{height:46px!important}
-  #c3 .seta{flex:none;width:3px;height:40px;margin:0 auto}
-  #c3 .seta i{right:0;bottom:auto;height:0}
-  #c3 .linha{left:60px;right:60px;top:880px}
-  #c3 .pal{display:none}
-  #c4 .sem{left:80px;top:220px;gap:40px}
-  #c4 .it{font-size:86px}
-  #c4 .marca{left:80px;right:80px;top:820px;text-align:left}
-  #c4 .marca p{font-size:42px}
-  #c4 .marca h1{font-size:132px}
-}
-</style>
-
-<div id="c1" class="cena">
-  <h1>Este vídeo nêo tem <span class="y">câmera</span>.</h1>
-  <svg class="ic cam" viewBox="0 0 64 64"><rect x="6" y="18" width="40" height="30" rx="5"/><path d="M46 28l12-7v22l-12-7"/><circle cx="26" cy="33" r="7"/><path class="risco" d="M8 8l48 48" pathLength="1"/></svg>
-  <div class="box code"><div class="bar"><i></i><i></i><i></i></div><div class="tw l1"><span class="k">const</span> quadro = seek(t);</div><div class="tw l2">titulo.entra(pal(<span class="k">'câmera'</span>));</div><div class="tw l3">legenda.segue(TEMPOS);</div><div class="c tw l4">// cada quadro é uma funçêo do tempo</div></div>
-  <div class="box onda"><div class="rot">Voz local</div><div class="bars"></div><div class="tx">gerada no computador · sem API</div></div>
-</div>
-
-<div id="c2" class="cena">
-  <div class="pedido">Faz um vídeo do meu produto</div>
-  <div class="qs">
-    <div class="box q" id="q1"><div class="n">1</div><h2>Sobre o quê, e para quem?</h2><span class="chip">lançamento · cliente novo</span></div>
-    <div class="box q" id="q2"><div class="n">2</div><h2>Com voz ou só música?</h2><span class="chip">voz do Nei</span></div>
-    <div class="box q" id="q3"><div class="n">3</div><h2>Qual estilo?</h2><span class="chip">escuro + amarelo</span></div>
-  </div>
-</div>
-
-<div id="c3" class="cena">
-  <div class="pipe">
-    <div class="box no" id="n1">roteiro.json<small>o que é dito</small></div><div class="seta"><i id="s1"></i></div>
-    <div class="box no" id="n2">voz.wav<small>voz do Nei</small></div><div class="seta"><i id="s2"></i></div>
-    <div class="box no" id="n3">tempos.js<small>tempo de cada palavra</small></div><div class="seta"><i id="s3"></i></div>
-    <div class="box no" id="n4">vídeo.mp4<small>imagem no tempo</small></div>
-  </div>
-  <div class="linha"><div class="trilho"></div><div class="agulha"></div></div>
-  <div class="quadro">16:9</div>
-</div>
-
-<div id="c4" class="cena">
-  <div class="sem">
-    <div class="it" id="i1"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem câmera</div>
-    <div class="it" id="i2"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem editor</div>
-    <div class="it" id="i3"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem pagar por voz</div>
-  </div>
-  <div class="marca"><h1>ARCKHÉ<span class="ponto">.</span>CLUB</h1><p>kit aberto: <b>video-codigo</b></p></div>
-</div>
-
-<div id="subs"></div>
-
-<script src="tiempos.js"></script>
-<script type="module">
-import {T, Film, arrancar, subtitulos, ini, fin, pal, pop, win, ease, easeIO, type, set, mix, clamp} from './engine.mjs';
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><!doctype html> <html lang="pt"><meta charset="utf-8"><title>Vídeo sem câmera — explicativo narrado</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-video-codigo/exemplos/explicativo-narrado/"> <style>body{width:100vw;height:100vh}.cena{position:absolute;inset:0;display:none}.y{color:var(--amb)}h1,h2{font-family:var(--titulos);font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.02}.rot{font-family:var(--titulos);font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.box{background:var(--card);border:1px solid var(--line);border-radius:14px}svg.ic{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#c1 h1{position:absolute;left:140px;top:130px;width:1000px;font-size:118px}#c1 .cam{position:absolute;left:1180px;top:130px;width:230px;height:230px;color:#fff}#c1 .cam .risco{stroke:var(--amb);stroke-width:7}#c1 .code{position:absolute;left:140px;top:470px;width:960px;padding:32px 40px;font-family:var(--mono);font-size:34px;line-height:1.6}#c1 .code .bar{display:flex;gap:10px;margin-bottom:16px}#c1 .code .bar i{width:14px;height:14px;border-radius:50%;background:var(--line)}#c1 .code .k{color:var(--amb)}#c1 .code .c{color:var(--mut)}#c1 .onda{position:absolute;left:1160px;top:470px;width:640px;height:300px;padding:26px 30px;box-sizing:border-box}#c1 .onda .bars{display:flex;align-items:center;gap:7px;height:170px;margin-top:14px}#c1 .onda .bars b{flex:1;background:var(--amb);border-radius:4px}#c1 .onda .tx{font-size:28px;font-weight:600;margin-top:12px}#c2 .pedido{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:120px;padding:24px 34px;font-size:38px;font-weight:600;border-radius:22px 22px 6px 22px;background:var(--amb);color:var(--amb-ink);white-space:nowrap}#c2 .qs{position:absolute;left:140px;right:140px;top:300px;display:flex;gap:36px}#c2 .q{flex:1;padding:38px 38px 34px;min-height:400px;box-sizing:border-box}#c2 .n{width:64px;height:64px;border-radius:12px;background:var(--amb);color:var(--amb-ink);font:800 36px var(--titulos);display:flex;align-items:center;justify-content:center}#c2 .q h2{font-size:50px;margin:26px 0 24px}#c2 .chip{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid var(--amb);color:var(--amb);font-weight:700;font-size:26px}#c3 .pipe{position:absolute;left:120px;right:120px;top:120px;display:flex;align-items:center;justify-content:space-between}#c3 .no{width:330px;padding:26px 20px;text-align:center;font-family:var(--mono);font-size:30px;font-weight:700;color:var(--mut);box-sizing:border-box;transition:none}#c3 .no.on{border-color:var(--amb);color:#fff}#c3 .no small{display:block;font-family:var(--texto);font-weight:500;font-size:22px;color:var(--mut);margin-top:8px}#c3 .seta{flex:1;height:3px;background:var(--line);margin:0 14px;position:relative}#c3 .seta i{position:absolute;left:0;top:0;bottom:0;background:var(--amb)}#c3 .linha{position:absolute;left:120px;right:120px;top:470px;height:300px}#c3 .trilho{position:absolute;left:0;right:0;top:200px;height:4px;background:var(--line)}#c3 .tick{position:absolute;top:186px;width:3px;height:32px;background:var(--mut)}#c3 .tick.on{background:var(--amb)}#c3 .pal{position:absolute;top:232px;font-family:var(--mono);font-size:22px;color:var(--mut);transform:translateX(-2px);white-space:nowrap}#c3 .agulha{position:absolute;top:150px;width:4px;height:110px;background:var(--amb);box-shadow:0 0 18px var(--amb)}#c3 .surge{position:absolute;top:30px;padding:14px 26px;font:800 40px var(--titulos);background:var(--amb);color:var(--amb-ink);border-radius:10px;white-space:nowrap}#c3 .quadro{position:absolute;left:50%;top:50%;border:4px solid var(--amb);border-radius:16px;display:flex;align-items:center;justify-content:center;font:800 64px var(--titulos);color:#fff;box-sizing:border-box}#c4 .sem{position:absolute;left:140px;top:170px;display:flex;flex-direction:column;gap:30px}#c4 .it{display:flex;align-items:center;gap:26px;font:800 76px var(--titulos)}#c4 .it svg{width:64px;height:64px;color:var(--amb)}#c4 .marca{position:absolute;right:140px;top:300px;text-align:right}#c4 .marca h1{font-size:120px}#c4 .marca .ponto{color:var(--amb)}#c4 .marca p{font-size:36px;color:var(--mut);margin:22px 0 0;font-weight:500}#c4 .marca p b{color:#fff;font-family:var(--mono)}@media (orientation:portrait){#c1 h1{left:80px;top:170px;width:920px;font-size:124px}#c1 .cam{left:770px;top:520px;width:220px;height:220px}#c1 .code{left:80px;top:840px;width:920px;font-size:33px}#c1 .onda{left:80px;top:500px;width:640px;height:290px}#c2 .pedido{top:170px;font-size:44px}#c2 .qs{left:70px;right:70px;top:340px;flex-direction:column;gap:26px}#c2 .q{min-height:0;padding:40px 34px;display:grid;grid-template-columns:64px 1fr;column-gap:26px;align-items:center}#c2 .q h2{font-size:54px;margin:0}#c2 .q .chip{grid-column:2;justify-self:start;margin-top:16px}#c3 .pipe{left:80px;right:80px;top:150px;flex-direction:column;align-items:stretch;gap:0}#c3 .no{width:100%;font-size:38px;padding:30px 20px}#c3 .no small{font-size:28px}#c3 .seta{height:46px!important}#c3 .seta{flex:none;width:3px;height:40px;margin:0 auto}#c3 .seta i{right:0;bottom:auto;height:0}#c3 .linha{left:60px;right:60px;top:880px}#c3 .pal{display:none}#c4 .sem{left:80px;top:220px;gap:40px}#c4 .it{font-size:86px}#c4 .marca{left:80px;right:80px;top:820px;text-align:left}#c4 .marca p{font-size:42px}#c4 .marca h1{font-size:132px}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <div id="c1" class="cena"> <h1>Este vídeo não tem <span class="y">câmera</span>.</h1> <svg class="ic cam" viewBox="0 0 64 64"><rect x="6" y="18" width="40" height="30" rx="5"/><path d="M46 28l12-7v22l-12-7"/><circle cx="26" cy="33" r="7"/><path class="risco" d="M8 8l48 48" pathLength="1"/></svg> <div class="box code"><div class="bar"><i></i><i></i><i></i></div><div class="tw l1"><span class="k">const</span> quadro = seek(t);</div><div class="tw l2">titulo.entra(pal(<span class="k">'câmera'</span>));</div><div class="tw l3">legenda.segue(TEMPOS);</div><div class="c tw l4">// cada quadro é uma função do tempo</div></div> <div class="box onda"><div class="rot">Voz local</div><div class="bars"></div><div class="tx">gerada no computador · sem API</div></div> </div> <div id="c2" class="cena"> <div class="pedido">Faz um vídeo do meu produto</div> <div class="qs"> <div class="box q" id="q1"><div class="n">1</div><h2>Sobre o quê, e para quem?</h2><span class="chip">lançamento · cliente novo</span></div> <div class="box q" id="q2"><div class="n">2</div><h2>Com voz ou só música?</h2><span class="chip">voz do Nei</span></div> <div class="box q" id="q3"><div class="n">3</div><h2>Qual estilo?</h2><span class="chip">escuro + amarelo</span></div> </div> </div> <div id="c3" class="cena"> <div class="pipe"> <div class="box no" id="n1">roteiro.json<small>o que é dito</small></div><div class="seta"><i id="s1"></i></div> <div class="box no" id="n2">voz.wav<small>voz do Nei</small></div><div class="seta"><i id="s2"></i></div> <div class="box no" id="n3">tempos.js<small>tempo de cada palavra</small></div><div class="seta"><i id="s3"></i></div> <div class="box no" id="n4">vídeo.mp4<small>imagem no tempo</small></div> </div> <div class="linha"><div class="trilho"></div><div class="agulha"></div></div> <div class="quadro">16:9</div> </div> <div id="c4" class="cena"> <div class="sem"> <div class="it" id="i1"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem câmera</div> <div class="it" id="i2"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem editor</div> <div class="it" id="i3"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>sem pagar por voz</div> </div> <div class="marca"><h1>ARCKHÉ<span class="ponto">.</span>CLUB</h1><p>kit aberto: <b>video-codigo</b></p></div> </div> <div id="subs"></div> <script src="tiempos.js"></script> <script type="module"> import {T, Film, arrancar, subtitulos, ini, fin, pal, pop, win, ease, easeIO, type, set, mix, clamp} from './engine.mjs';
 const $ = (s, r = document) => r.querySelector(s);
 const vertical = () => innerHeight > innerWidth;
 const X = .35;                                   // as cenas trocam um pouco antes da 1ª frase da próxima
@@ -181,7 +87,7 @@ const film = new Film()
       if (i < 3) { const s = $('#s' + (i + 1), c3), p = easeIO(t, m, Math.max(.3, marcos[i + 1] - m - .1));
         if (vertical()) { s.style.height = p * 100 + '%'; s.style.width = '100%'; } else { s.style.width = p * 100 + '%'; s.style.height = ''; } }
     });
-    // trilho: as marcas sêo os tempos reais de cada palavra dita
+    // trilho: as marcas são os tempos reais de cada palavra dita
     const W = lin.clientWidth, x = w => (w - t0s) / (t1s - t0s) * W;
     const sai = 1 - ease(t, ini('formatos') - .2, .4);
     lin.style.opacity = win(t, ini('sincronia') - .3, ini('formatos') - .1, .35, .35);
@@ -206,6 +112,4 @@ const film = new Film()
   });
 
 film.every(subtitulos($('#subs'), {max: 3}));
-arrancar(film, {fps: 30, cola: 2.2});
-</script>
-</html>
+arrancar(film, {fps: 30, cola: 2.2}); </script> </html> 
