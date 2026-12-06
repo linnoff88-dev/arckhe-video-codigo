@@ -140,4 +140,4 @@ guia/                 página de guia (PT/EN/ES)
 ```
 
 ---
-[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-video-codigo)
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-video-codigo/)
