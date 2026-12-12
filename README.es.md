@@ -105,7 +105,7 @@ skill funciona solo con música.
 ```bash
 # voz local (probado: Python 3.11, chatterbox-tts 0.1.6, GPU NVIDIA, Miniconda; los modelos descargan algunos GB la primera vez)
 # conda o ARCKHÉvox en otro lugar: CHATTERBOX_PYTHON=/caminho/python3  ARCKHÉVOX_DIR=/caminho/ARCKHÉvox
-git clone https://github.com/linnoff88-dev/ARCKHÉvox ~/projetos/ARCKHÉvox
+git clone https://github.com/linnoff88-dev/arckhe-video-codigo/ ~/projetos/ARCKHÉvox
 conda create -n chatterbox python=3.11 -y
 ~/miniconda3/envs/chatterbox/bin/pip install chatterbox-tts==0.1.6
 cd ~/projetos/ARCKHÉvox && python3 -m venv venv && venv/bin/pip install faster-whisper soundfile numpy
